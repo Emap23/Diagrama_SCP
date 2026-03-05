@@ -1,0 +1,61 @@
+/* Reset y base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background: #020609;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Mejorar rendimiento de animaciones */
+*,
+*::before,
+*::after {
+  -webkit-backface-visibility: hidden;
+}
+
+/* Smooth scroll para paneles */
+.log-panel,
+.preloader-security-content {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
+
+.log-panel::-webkit-scrollbar {
+  width: 4px;
+}
+
+.log-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.log-panel::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 2px;
+}
+
+/* Touch targets minimos para mobile */
+@media (max-width: 640px) {
+  button {
+    min-height: 44px;
+  }
+
+  input {
+    min-height: 44px;
+  }
+}

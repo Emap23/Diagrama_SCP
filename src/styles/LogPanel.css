@@ -1,0 +1,201 @@
+/* ── Log Panel ─────────────────────────────────────────────────────────────── */
+.log-panel {
+  position: fixed;
+  top: 96px;
+  right: 24px;
+  width: 450px;
+  max-height: 420px;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #0a0a0a 0%, #000000 100%);
+  border: 1px solid #1a1a1a;
+  border-top: 2px solid #dc2626;
+  border-radius: 0;
+  padding: 20px 24px;
+  z-index: 1200;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.9);
+}
+
+.log-header {
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 10px;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Inter', system-ui, sans-serif;
+  text-transform: uppercase;
+  border-bottom: 1px solid #1a1a1a;
+  padding-bottom: 8px;
+  gap: 8px;
+}
+
+.log-logo {
+  width: 60px;
+  height: auto;
+}
+
+.log-title {
+  font-size: 18px;
+  font-weight: 900;
+  margin-bottom: -5px;
+}
+
+.log-subtitle {
+  font-size: 10px;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.log-system {
+  margin-top: 10px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.log-status-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.log-status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #10b981;
+  display: inline-block;
+  box-shadow: 0 0 8px #10b981;
+  animation: logBlink 2s infinite;
+}
+
+.log-status-label {
+  color: #10b981;
+  font-size: 8px;
+  font-family: monospace;
+  font-weight: 700;
+}
+
+.log-empty {
+  color: #333333;
+  font-size: 11px;
+  font-family: monospace;
+  text-align: center;
+  padding: 16px 0;
+  letter-spacing: 1px;
+}
+
+.log-entry {
+  display: flex;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  align-items: flex-start;
+  animation: logFadeIn 0.3s ease-out;
+}
+
+.log-time {
+  color: #444444;
+  font-size: 10px;
+  min-width: 64px;
+  font-family: monospace;
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+.log-msg {
+  font-size: 12px;
+  line-height: 1.6;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 500;
+}
+
+@keyframes logBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes logFadeIn {
+  from { opacity: 0; transform: translateX(8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Responsive: Tablet (<=1024px) ────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .log-panel {
+    width: 340px;
+    right: 16px;
+    top: 90px;
+    max-height: 350px;
+    padding: 16px 18px;
+  }
+
+  .log-logo {
+    width: 45px;
+  }
+
+  .log-title {
+    font-size: 15px;
+  }
+
+  .log-msg {
+    font-size: 11px;
+  }
+}
+
+/* ── Responsive: Mobile (<=640px) ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .log-panel {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: 40vh;
+    border-radius: 12px 12px 0 0;
+    border: none;
+    border-top: 2px solid #dc2626;
+    padding: 12px 14px;
+    z-index: 1300;
+  }
+
+  .log-header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+  }
+
+  .log-logo {
+    width: 30px;
+  }
+
+  .log-title {
+    font-size: 12px;
+  }
+
+  .log-subtitle,
+  .log-system {
+    display: none;
+  }
+
+  .log-entry {
+    gap: 8px;
+    padding: 6px 0;
+  }
+
+  .log-time {
+    font-size: 9px;
+    min-width: 52px;
+  }
+
+  .log-msg {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+}

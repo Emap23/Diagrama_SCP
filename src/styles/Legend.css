@@ -1,0 +1,101 @@
+/* ── Legend Panel ──────────────────────────────────────────────────────────── */
+.legend-panel {
+  position: fixed;
+  top: 96px;
+  left: 24px;
+  z-index: 1200;
+  background: linear-gradient(180deg, #0a0a0a 0%, #000000 100%);
+  border: 1px solid #1a1a1a;
+  border-top: 2px solid #dc2626;
+  border-radius: 0;
+  padding: 16px 20px;
+  box-shadow: 0 8px 40px rgba(0,0,0,.9);
+  min-width: 200px;
+}
+
+.legend-title {
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+  font-family: 'Inter', system-ui, sans-serif;
+  text-transform: uppercase;
+  border-bottom: 1px solid #1a1a1a;
+  padding-bottom: 8px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.legend-svg {
+  flex-shrink: 0;
+}
+
+.legend-label {
+  color: #666666;
+  font-size: 11px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* ── Responsive: Tablet (<=1024px) ────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .legend-panel {
+    top: 84px;
+    left: 16px;
+    padding: 12px 16px;
+    min-width: 160px;
+  }
+
+  .legend-title {
+    font-size: 9px;
+    margin-bottom: 8px;
+  }
+
+  .legend-label {
+    font-size: 10px;
+  }
+}
+
+/* ── Responsive: Mobile (<=640px) ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .legend-panel {
+    top: auto;
+    bottom: 42vh;
+    left: 8px;
+    padding: 8px 12px;
+    min-width: 0;
+    max-width: 160px;
+    opacity: 0.9;
+  }
+
+  .legend-title {
+    font-size: 8px;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+  }
+
+  .legend-item {
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .legend-svg {
+    width: 24px;
+    height: 6px;
+  }
+
+  .legend-label {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+}
